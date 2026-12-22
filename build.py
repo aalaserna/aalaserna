@@ -1,11 +1,11 @@
 import os, json, math, random, urllib.request, urllib.parse
 from html import escape
-C=json.load(open('config.json'))
+C=json.load(open('config.json', encoding='utf-8'))
 NAME, ROLE = C['name'] or 'Your Name', C['headline']
 USER = os.getenv('GITHUB_REPOSITORY_OWNER') or C['username'] or 'your-username'
 R,K,B='#b3242b','#c49a6c','#7d8aa0'
 F="Fredoka,sans-serif"
-FONT="@font-face{font-family:Fredoka;font-weight:300 900;src:url(data:font/woff2;base64,"+open('fredoka.b64').read().strip()+") format('woff2')}"
+FONT="@font-face{font-family:Fredoka;font-weight:300 900;src:url(data:font/woff2;base64,"+open('fredoka.b64', encoding='ascii').read().strip()+") format('woff2')}"
 
 def fetch():
     token,user=os.getenv('GITHUB_TOKEN'),os.getenv('GITHUB_REPOSITORY_OWNER')
@@ -45,6 +45,8 @@ if d['sample'] and snap:  # your totals; the day-by-day pattern is a placeholder
 manual=[l.rsplit(' ',1) for l in C['shades'].splitlines() if l.strip()]
 if manual: d['langs']=[(n,int(float(p.strip('%')))) for n,p in manual][:5]
 days=d['days'][-365:]
+if len(days)<365:
+    days=[0]*(365-len(days))+days
 best=run=0
 for n in days:
     run=run+1 if n else 0; best=max(best,run)
@@ -54,7 +56,12 @@ while True:
     pts=[(i*step,j*step) for i in range(-int(1.2/step),int(1.2/step)+1) for j in range(-int(1.3/step),int(1.3/step)+1) if inside(i*step,j*step)]
     if len(pts)>=len(days): break
     step*=.98
-pts=sorted(pts,key=lambda p:(p[0],-p[1]))[:len(days)]
+if len(pts)>365:
+    pts=sorted(pts,key=lambda p:(p[1],p[0]))
+    pts=[pts[round(i*(len(pts)-1)/364)] for i in range(365)]
+else:
+    pts=sorted(pts,key=lambda p:(p[1],p[0]))[:365]
+assert len(pts)==365, "The diary heart must contain exactly 365 hearts"
 
 def heartshape(x,y,s,c,extra=''):
     return f'<path transform="translate({x} {y}) scale({s})" d="M0 10C-22-4-14-24 0-12C14-24 22-4 0 10Z" fill="{c}" {extra}/>'
@@ -81,7 +88,7 @@ def typed(name):
 for dark in(False,True):
     ink,paper=('#fbeae5','#46303a') if dark else ('#3a2222','#fffaf0')
     mode='dark' if dark else 'light'
-    def save(name,svg): open(f'assets/{name}-{mode}.svg','w').write(svg.replace('<defs>',STYLE.replace('<style>','<style>'+FONT)+'<defs>'))
+    def save(name,svg): open(f'assets/{name}-{mode}.svg','w',encoding='utf-8').write(svg.replace('<defs>',STYLE.replace('<style>','<style>'+FONT)+'<defs>'))
     h=''.join(f'<circle cx="{i*40+20}" cy="12" r="22" fill="{R}"/><circle cx="{i*40+20}" cy="20" r="4" fill="#fff"/>' for i in range(25))
     h+=f'<path d="M40 55Q270 140 500 55Q730 140 960 55" fill="none" stroke="{K}" stroke-width="3"/>'
     for i in range(1,30):
@@ -98,7 +105,7 @@ for dark in(False,True):
     # teacup cat, camera, polaroid
     h+=cat(150,370,1.2)+f'<path d="M85 390H215Q205 455 150 455T85 390Z" fill="#fffaf0" stroke="{R}" stroke-width="5"/><path d="M213 400q40 0-8 35" fill="none" stroke="{R}" stroke-width="8"/>'+heartshape(150,425,1.4,R)
     h+=f'<g class="f"><rect x="450" y="392" width="100" height="62" rx="10" fill="#c9ccd3" stroke="#3a2222" stroke-width="3"/><circle cx="500" cy="423" r="23" fill="#3a2222" stroke="#fff" stroke-width="5"/><rect x="460" y="382" width="28" height="12" fill="{R}"/></g>'
-    h+=f'<g transform="rotate(7 850 390)"><rect x="795" y="315" width="120" height="140" fill="#fffdf8" stroke="#3a2222" stroke-width="2"/><rect x="806" y="326" width="98" height="96" fill="#f3b6bd"/>{heartshape(855,378,2.4,R)}{text(855,445,"me!",18,"#3a2222")}</g>{bow(855,315,B,.9)}'
+    h+=f'<g transform="rotate(7 850 390)"><rect x="795" y="315" width="120" height="140" fill="#fffdf8" stroke="#3a2222" stroke-width="2"/><rect x="806" y="326" width="98" height="96" fill="#f3b6bd"/>{heartshape(855,386,1.8,R)}</g>{bow(855,315,B,.9)}'
     save('hero',page(480,dark,h,f'{escape(NAME)}: {escape(ROLE)}'))
 
     card='#3b2830' if dark else '#fffaf0'
@@ -107,9 +114,9 @@ for dark in(False,True):
     b+=text(85,135,"Dear diary,",44,R,"start")+text(85,165,"my year in hearts and stickers",19,ink,"start")+cat(875,62,.9)+text(810,62,C['cat']+' was here',17,R,'end')
     b+=''.join(heartshape(470+i*34,115-(i%2)*18,.6,'#e58c9a') for i in range(9))
     top=max(days) or 1
-    hs=''.join(f'<text x="{240+x*115:.1f}" y="{335-y*105:.1f}" font-size="11" text-anchor="middle" fill="{R if n else K}" opacity="{.45+.55*n/top if n else .35:.2f}">♥</text>' for (x,y),n in zip(pts,days))
+    hs=''.join(f'<text x="{240+x*115:.1f}" y="{350-y*105:.1f}" font-size="11" text-anchor="middle" fill="{R if n else K}" opacity="{.45+.55*n/top if n else .35:.2f}">♥</text>' for (x,y),n in zip(pts,days))
     b+=f'<g transform="rotate(-4 240 360)"><rect x="80" y="190" width="320" height="350" fill="#fffdf8" stroke="#3a2222" stroke-width="2"/><rect x="95" y="205" width="290" height="260" fill="#f6e3df"/>{hs}{text(240,498,"my year in ♡",26,"#3a2222")}{text(240,524,f"{sum(days):,} contributions",17,R)}<rect x="180" y="176" width="120" height="32" fill="#e58c9a" opacity=".75"/></g>'
-    b+=heartshape(500,238,5.2,'#f5b8c0','stroke="#fff" stroke-width="1.5"')+star(625,240,78,'#f8dc8b')
+    b+=heartshape(500,260,5.2,'#f5b8c0','stroke="#fff" stroke-width="1.5"')+star(625,240,78,'#f8dc8b')
     b+=f'<circle cx="750" cy="235" r="62" fill="#c5d3ea" stroke="#fff" stroke-width="7"/>'
     b+=''.join(f'<circle cx="{875+48*math.cos(i*math.pi/4):.0f}" cy="{235+48*math.sin(i*math.pi/4):.0f}" r="25" fill="#cbe8d5"/>' for i in range(8))+'<circle cx="875" cy="235" r="52" fill="#cbe8d5"/>'
     for x,v,l in((500,sum(days),'commits & more'),(625,best,'day streak'),(750,d['followers'],'followers'),(875,d['stars'],'stars')):
@@ -155,4 +162,4 @@ if work: md.append('#### Favourite things\n\n'+'\n'.join(f'- 🎀 **[{n}]({u or 
 if C['thanks'].strip(): md.append('#### Thank you, sponsors\n\n'+C['thanks'])
 md.append(f'<details><summary><sub>How to read my diary</sub></summary>\n\n- **The heart:** one tiny heart per day of the last year, oldest on the left. Red hearts are active days.\n- **Stickers:** contributions, longest streak, followers and stars.\n- **Jam jars:** top languages across public repositories.\n- **{C["cat"]}:** the resident cat. Not a metric.\n\n</details>')
 md.append(pic('end','Thanks for visiting'))
-open('README.md','w').write('\n\n'.join(md)+'\n')
+open('README.md','w',encoding='utf-8').write('\n\n'.join(md)+'\n')

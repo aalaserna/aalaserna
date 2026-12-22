@@ -18,9 +18,8 @@
 
 #### Favourite things
 
-- 🎀 **[cmsc128-IndivProject_Laserna](https://github.com/aalaserna/cmsc128-IndivProject_Laserna)** <br><sub>CSS · ★ 1</sub>
-- 🎀 **[socket-programming](https://github.com/aalaserna/socket-programming)**  · 137 lab activity<br><sub>Python</sub>
-- 🎀 **[Machine-Learning](https://github.com/aalaserna/Machine-Learning)**  · 197 Machine Learning Projects<br><sub>Jupyter Notebook</sub>
+- 🎀 **[Dooby](https://github.com/aalaserna/Dooby)** <br><sub>CSS · ★ 1</sub>
+- 🎀 **[CMSC128_FinTracker](https://github.com/Fins-Financial-Tracker/CMSC128_FinTracker)** <br><sub>Dart · ★ 2</sub>
 - 🎀 **[Super-Tic-Tac-Toe](https://github.com/aalaserna/Super-Tic-Tac-Toe)** <br><sub>Dart</sub>
 
 <details><summary><sub>How to read my diary</sub></summary>
