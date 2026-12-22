@@ -1,0 +1,47 @@
+{
+ "username": "aalaserna",
+ "name": "Andrea Laserna",
+ "headline": "Personal Account: @anderrated \u00b7 Organization: @Smack-Bros",
+ "location": "",
+ "bubble": "Organization: Smack Bros",
+ "cat": "Swalla",
+ "beads": "ANDREA",
+ "intro": "I\u2019m a full-stack web developer who builds responsive, user-focused applications from front-end interfaces to scalable back-end systems. I turn ideas into clean, maintainable solutions using modern web technologies.",
+ "now": "building programs that can assist me in my daily life.",
+ "website": "https://aalaserna.github.io/pixiewire/",
+ "email": "aalaserna@up.edu.ph",
+ "socials": "",
+ "support": "",
+ "sponsorBadge": false,
+ "thanks": "",
+ "projects": "cmsc128-IndivProject_Laserna |  | CSS | 1 | https://github.com/aalaserna/cmsc128-IndivProject_Laserna\nsocket-programming | 137 lab activity | Python |  | https://github.com/aalaserna/socket-programming\nMachine-Learning | 197 Machine Learning Projects | Jupyter Notebook |  | https://github.com/aalaserna/Machine-Learning\nSuper-Tic-Tac-Toe |  | Dart |  | https://github.com/aalaserna/Super-Tic-Tac-Toe",
+ "stack": "Python, C++, Dart, Kotlin, CSS",
+ "shades": "",
+ "snapshot": {
+  "contributions": 232,
+  "followers": 0,
+  "stars": 1,
+  "langs": [
+   [
+    "Jupyter Notebook",
+    55
+   ],
+   [
+    "C++",
+    8
+   ],
+   [
+    "Dart",
+    7
+   ],
+   [
+    "CMake",
+    7
+   ],
+   [
+    "Kotlin",
+    6
+   ]
+  ]
+ }
+}
