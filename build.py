@@ -126,7 +126,6 @@ for dark in(False,True):
         x=455+i*104; fill=max(8,int(p*.9))
         b+=(f'<rect x="{x}" y="385" width="80" height="115" rx="20" fill="#ffffff" fill-opacity=".25"/><rect x="{x+5}" y="{495-fill}" width="70" height="{fill}" rx="10" fill="{[R,"#e58c9a","#f2c14e",B,K][i]}"/>'
             f'<rect x="{x}" y="385" width="80" height="115" rx="20" fill="none" stroke="{ink}" stroke-width="3"/><rect x="{x+10}" y="366" width="60" height="22" rx="5" fill="{R}"/>{bow(x+40,390,"#f5b8c0",.35)}{text(x+40,530,n,12,ink)}{text(x+40,552,f"{p}%",15,R)}')
-    if d['sample']: b+=text(500,575,'snapshot totals; heart pattern is a placeholder until the action runs' if snap else 'sample numbers, not real stats yet',13,ink)
     save('diary',page(610,dark,b,f'Diary: {sum(days)} contributions, {best}-day streak, {d["followers"]} followers, {d["stars"]} stars'))
 
     e=text(500,35,"thanks for visiting ♡",24,R)+f'<path d="M50 85Q500 155 950 85" fill="none" stroke="{K}" stroke-width="4"/>'
